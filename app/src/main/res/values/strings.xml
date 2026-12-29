@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PeriodControl</string>
+
+    <!-- Geral -->
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_edit">Editar registro</string>
+    <string name="increase">Aumentar: %1$s</string>
+    <string name="decrease">Diminuir: %1$s</string>
+    <plurals name="days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+    <string name="date_range">%1$s a %2$s</string>
+    <string name="disclaimer">As datas são estimativas. Não use o app como método contraceptivo nem como substituto de avaliação médica.</string>
+
+    <!-- Cadastro -->
+    <string name="onboarding_title">Vamos nos conhecer</string>
+    <string name="onboarding_subtitle">Com poucas informações, o app calcula seu ciclo. Tudo fica só neste aparelho.</string>
+    <string name="field_name">Como quer que eu chame você?</string>
+    <string name="field_age">Sua idade</string>
+    <string name="field_age_error">Informe uma idade entre %1$d e %2$d</string>
+    <string name="field_last_period">Quando desceu pela última vez?</string>
+    <string name="field_pick_date">Escolher data</string>
+    <string name="field_still_open">Ainda estou menstruando</string>
+    <string name="field_cycle_length">Costuma descer a cada</string>
+    <string name="field_period_length">Costuma durar</string>
+    <string name="onboarding_hint">Se não souber, deixe como está: o app aprende com seus registros.</string>
+    <string name="onboarding_start">Começar</string>
+    <string name="onboarding_restore">Já tenho um backup</string>
+
+    <!-- Navegação -->
+    <string name="tab_home">Hoje</string>
+    <string name="tab_calendar">Calendário</string>
+    <string name="tab_settings">Ajustes</string>
+
+    <!-- Início -->
+    <string name="greeting">Oi, %1$s!</string>
+    <string name="ring_period_day">%1$dº dia</string>
+    <string name="ring_period_label">de menstruação</string>
+    <string name="ring_until_label">para descer</string>
+    <string name="ring_today">Hoje</string>
+    <string name="ring_today_label">é o dia previsto</string>
+    <string name="ring_late_label">de atraso</string>
+    <string name="status_period_open">%1$s, sua menstruação está em andamento. Marque o fim quando acabar.</string>
+    <string name="status_period_closed">%1$s, sua menstruação terminou hoje.</string>
+    <string name="status_regular">Tudo em dia, %1$s.</string>
+    <string name="status_fertile">%1$s, você está no período fértil.</string>
+    <string name="status_ovulation">%1$s, hoje é o dia provável da ovulação.</string>
+    <string name="status_soon">Está chegando, %1$s. Que tal se preparar?</string>
+    <string name="status_due">%1$s, sua menstruação é esperada para hoje.</string>
+    <string name="status_late_ok">%1$s, atrasou um pouco. Pequenas variações são comuns.</string>
+    <string name="status_late">%1$s, sua menstruação está atrasada. Se houver chance de gravidez, considere fazer um teste.</string>
+    <string name="cycle_day">Dia %1$d do ciclo</string>
+    <string name="button_started">Desceu</string>
+    <string name="button_mark_end">Marcar o fim</string>
+    <string name="button_symptoms">Sintomas de hoje</string>
+    <string name="card_next_period">Próxima menstruação</string>
+    <string name="card_next_period_late">Era esperada em %1$s</string>
+    <string name="card_next_period_detail">Deve durar cerca de %1$s</string>
+    <string name="card_fertile">Período fértil</string>
+    <string name="card_fertile_detail">Ovulação provável em %1$s</string>
+    <string name="card_fertile_late">Sem previsão durante o atraso</string>
+    <string name="card_fertile_late_detail">Volta assim que você registrar a menstruação</string>
+    <string name="card_average">Seu ritmo</string>
+    <string name="card_average_value">Ciclo de %1$s</string>
+    <string name="card_average_detail">Menstruação de cerca de %1$s</string>
+
+    <!-- Análise por idade -->
+    <string name="insight_title_ok">Dentro do esperado para %1$d anos</string>
+    <string name="insight_title_attention">Vale a sua atenção</string>
+    <string name="insight_title_learning">Conhecendo seu ciclo</string>
+    <string name="insight_learning">Na sua idade, o ciclo costuma ter de %1$d a %2$d dias. Com o próximo registro, já dá para comparar com o seu.</string>
+    <string name="insight_normal">Seu último ciclo teve %3$d dias. Na sua idade, o comum é de %1$d a %2$d.</string>
+    <string name="insight_short">Seu ciclo está em %3$d dias, mais curto que o comum na sua idade (de %1$d a %2$d). Se isso se repetir, converse com um profissional de saúde.</string>
+    <string name="insight_long">Seu ciclo está em %3$d dias, mais longo que o comum na sua idade (de %1$d a %2$d). Se não faltou nenhum registro e isso se repetir, converse com um profissional de saúde.</string>
+    <string name="insight_irregular">Seus ciclos recentes variaram %3$d dias entre si, mais que o comum na sua idade. Vale conversar com um profissional de saúde.</string>
+    <string name="insight_current_long">Já são %3$d dias desde a última menstruação. Na sua idade, o ciclo costuma ter de %1$d a %2$d. Vale conversar com um profissional de saúde.</string>
+    <string name="insight_90_days">Já são %3$d dias sem menstruar. Mais de 90 dias merece avaliação médica, salvo se já houver uma causa conhecida.</string>
+    <string name="insight_open_long">Sua menstruação está aberta há %3$d dias. Se já acabou, marque o fim. Se continua, procure um profissional de saúde: o comum é até 8 dias.</string>
+    <string name="insight_long_period">Sua última menstruação durou %3$d dias. O comum é até 8. Se isso se repetir, converse com um profissional de saúde.</string>
+    <string name="insight_teen">Nos primeiros anos, é comum o ciclo variar bastante.</string>
+    <string name="insight_45">A partir dos 45, o ciclo pode variar mais com a proximidade da menopausa.</string>
+
+    <!-- Calendário -->
+    <string name="previous_month">Mês anterior</string>
+    <string name="next_month">Próximo mês</string>
+    <string name="calendar_hint">Toque em um dia para registrar ou ver detalhes.</string>
+    <string name="mark_period">Menstruação</string>
+    <string name="mark_predicted">Prevista</string>
+    <string name="mark_fertile">Fértil</string>
+    <string name="mark_ovulation">Ovulação</string>
+    <string name="mark_symptoms">Sintomas</string>
+    <string name="mark_today">hoje</string>
+    <string name="history_title">Seus registros</string>
+    <string name="history_open">Desde %1$s</string>
+    <string name="history_open_days">em aberto, %1$s</string>
+    <string name="history_cycle">ciclo de %1$s</string>
+
+    <!-- Dia -->
+    <string name="day_period">%1$dº dia da menstruação</string>
+    <string name="day_predicted">Menstruação prevista</string>
+    <string name="day_fertile">Período fértil estimado</string>
+    <string name="day_ovulation">Ovulação provável</string>
+    <string name="day_none">Nada previsto para este dia</string>
+    <string name="day_start_here">Desceu neste dia</string>
+    <string name="day_end_here">Terminou neste dia</string>
+    <string name="day_symptoms">Como você se sentiu?</string>
+    <string name="day_future">Os registros ficam disponíveis quando o dia chegar.</string>
+
+    <!-- Editor -->
+    <string name="editor_new">Registrar menstruação</string>
+    <string name="editor_edit">Editar menstruação</string>
+    <string name="editor_start">Início</string>
+    <string name="editor_end">Fim</string>
+    <string name="editor_open">Ainda não terminou</string>
+    <string name="editor_flow">Intensidade</string>
+    <string name="flow_light">Leve</string>
+    <string name="flow_moderate">Moderada</string>
+    <string name="flow_heavy">Intensa</string>
+    <string name="error_future">A data não pode ser no futuro.</string>
+    <string name="error_end_before_start">O fim não pode ser antes do início.</string>
+    <string name="error_overlaps">Já existe uma menstruação registrada nesses dias.</string>
+    <string name="error_too_close">Há outro registro a menos de 10 dias. Se for a mesma menstruação, edite o que já existe.</string>
+    <string name="error_previous_open">A menstruação anterior ainda está em aberto. Marque o fim dela primeiro.</string>
+    <string name="error_only_latest_open">Já existe um registro mais recente. Informe o fim deste.</string>
+    <string name="delete_period_title">Excluir este registro?</string>
+    <string name="delete_period_text">As previsões serão recalculadas.</string>
+    <string name="delete_period_last">Este é seu único registro. Para corrigir, edite as datas.</string>
+
+    <!-- Sintomas -->
+    <string name="symptom_cramps">Cólica</string>
+    <string name="symptom_headache">Dor de cabeça</string>
+    <string name="symptom_back_pain">Dor nas costas</string>
+    <string name="symptom_breast_tenderness">Seios sensíveis</string>
+    <string name="symptom_bloating">Inchaço</string>
+    <string name="symptom_nausea">Enjoo</string>
+    <string name="symptom_fatigue">Cansaço</string>
+    <string name="symptom_acne">Acne</string>
+    <string name="symptom_cravings">Desejo por comida</string>
+    <string name="symptom_mood_swings">Humor instável</string>
+    <string name="symptom_irritability">Irritação</string>
+    <string name="symptom_anxiety">Ansiedade</string>
+
+    <!-- Ajustes -->
+    <string name="settings_profile">Seus dados</string>
+    <string name="settings_notifications">Lembretes</string>
+    <string name="settings_notifications_on">Receber lembretes</string>
+    <string name="settings_notifications_detail">Menstruação chegando, período fértil, atraso e fim em aberto</string>
+    <string name="settings_discreet">Texto discreto</string>
+    <string name="settings_discreet_detail">A notificação não menciona o ciclo</string>
+    <string name="settings_theme">Aparência</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_backup_detail">Seus dados não vão para a nuvem. Para não perder o histórico ao trocar de aparelho, faça um backup protegido por senha e guarde onde preferir.</string>
+    <string name="backup_export">Fazer backup</string>
+    <string name="backup_share">Enviar para…</string>
+    <string name="backup_share_detail">WhatsApp, Drive, e-mail ou outro app</string>
+    <string name="backup_save">Salvar no aparelho</string>
+    <string name="backup_restore_title">Restaurar backup</string>
+    <string name="backup_import">Restaurar</string>
+    <string name="backup_password">Senha do backup</string>
+    <string name="backup_password_hint">Crie uma senha de pelo menos %1$d caracteres. Sem ela, não é possível recuperar o arquivo.</string>
+    <string name="backup_password_repeat">Repita a senha</string>
+    <string name="backup_replace_warning">Os dados atuais do app serão substituídos pelos do arquivo.</string>
+    <string name="backup_exported">Backup salvo.</string>
+    <string name="backup_export_failed">Não foi possível fazer o backup.</string>
+    <string name="backup_imported">Backup restaurado.</string>
+    <string name="backup_import_failed">Não foi possível abrir. Confira a senha e o arquivo.</string>
+    <string name="settings_delete_all">Apagar todos os dados</string>
+    <string name="delete_all_title">Apagar tudo?</string>
+    <string name="delete_all_text">Seu cadastro, registros e sintomas serão apagados deste aparelho. Isso não pode ser desfeito.</string>
+
+    <!-- Notificações -->
+    <string name="notification_channel">Lembretes do ciclo</string>
+    <string name="notification_title">Oi, %1$s!</string>
+    <string name="notification_discreet">Você tem um lembrete no app.</string>
+    <string name="notification_fertile">Seu período fértil estimado começa hoje.</string>
+    <string name="notification_period_soon">Sua menstruação deve descer em %1$d dias.</string>
+    <string name="notification_period_today">Sua menstruação é esperada para hoje. Desceu? Registre no app.</string>
+    <string name="notification_late">Sua menstruação está %1$d dias atrasada. Se já desceu, registre no app.</string>
+    <string name="notification_mark_end">Sua menstruação já terminou? Marque o fim no app para manter as previsões certas.</string>
+</resources>

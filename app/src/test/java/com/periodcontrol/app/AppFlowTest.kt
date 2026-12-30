@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.core.content.FileProvider
 import androidx.core.content.IntentCompat
 import com.periodcontrol.app.data.BackupCodec
@@ -152,8 +153,17 @@ class SettingsFlowTest : AppFlow() {
     @Test fun `ajustes aparecem e apagar tudo volta ao cadastro`() {
         seed(ThemeMode.LIGHT, period(12, 5))
         shot("hoje-claro")
+        rule.onNodeWithText("Duração do ciclo").assertDoesNotExist()
+        rule.onNodeWithText("Ver detalhes").performScrollTo().performClick()
+        rule.onNodeWithText("Duração do ciclo").assertExists()
+        shot("hoje-detalhes")
         tap("Calendário"); shot("calendario-claro")
         tap("Ajustes"); shot("ajustes")
+        tap("Editar")
+        rule.onNode(hasSetTextAction() and hasText("Sua idade")).performTextReplacement("29")
+        shot("ajustes-editando")
+        rule.onNodeWithText("Salvar").performScrollTo().performClick()
+        waitText("Ana, 29 anos")
         rule.onNodeWithText("Apagar todos os dados").performScrollTo().performClick()
         rule.onAllNodesWithText("Excluir").onFirst().performClick()
         waitText("Vamos nos conhecer")

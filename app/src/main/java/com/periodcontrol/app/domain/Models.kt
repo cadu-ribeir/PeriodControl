@@ -21,7 +21,7 @@ data class Profile(
     val usualPeriodLength: Int = DEFAULT_PERIOD_LENGTH,
     val notificationsEnabled: Boolean = true,
     val discreetNotifications: Boolean = false,
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val themeMode: ThemeMode = ThemeMode.LIGHT,
 ) {
     fun ageOn(date: LocalDate): Int =
         age + ChronoUnit.YEARS.between(ageRecordedOn, date).toInt().coerceAtLeast(0)

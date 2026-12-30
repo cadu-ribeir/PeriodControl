@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val state by viewModel.state.collectAsStateWithLifecycle()
-            val dark = ((state as? UiState.Ready)?.data?.profile?.themeMode ?: ThemeMode.SYSTEM).isDark()
+            val dark = ((state as? UiState.Ready)?.data?.profile?.themeMode ?: ThemeMode.LIGHT).isDark()
             DisposableEffect(dark) {
                 val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
                 enableEdgeToEdge(bars, bars)

@@ -3,5 +3,5 @@
     <style name="Theme.PeriodControl" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
     </style>
-    <color name="window_background">#FFFFF8FA</color>
+    <color name="window_background">#FFEFECEA</color>
 </resources>

@@ -17,11 +17,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,6 +54,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 
 private const val MONTHS_AHEAD = 12L
+private const val RECENT_RECORDS = 3
 private val MonthTitle = DateTimeFormatter.ofPattern("MMMM 'de' yyyy", AppLocale)
 
 @Composable
@@ -82,7 +83,7 @@ fun CalendarScreen(
                 Text(
                     month.format(MonthTitle).replaceFirstChar { it.titlecase(AppLocale) },
                     Modifier.weight(1f),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center,
                 )
                 IconButton(
@@ -94,11 +95,6 @@ fun CalendarScreen(
             }
             MonthGrid(month, overview, daysWithSymptoms, onDayClick)
             Legend()
-            Text(
-                stringResource(R.string.calendar_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
         History(overview, onPeriodClick)
     }
@@ -210,22 +206,22 @@ private fun markColors(mark: DayMark): Pair<Color, Color> = with(MaterialTheme.c
         DayMark.NONE -> Color.Transparent to onSurface
         DayMark.PERIOD -> primary to onPrimary
         DayMark.PREDICTED_PERIOD -> primaryContainer to onPrimaryContainer
-        DayMark.FERTILE -> secondaryContainer to onSecondaryContainer
-        DayMark.OVULATION -> secondary to onSecondary
+        DayMark.FERTILE -> tertiaryContainer to onTertiaryContainer
+        DayMark.OVULATION -> tertiary to onTertiary
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Legend() = FlowRow(
-    horizontalArrangement = Arrangement.spacedBy(16.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
     verticalArrangement = Arrangement.spacedBy(6.dp),
 ) {
     DayMark.entries.forEach { mark ->
         val label = mark.label ?: return@forEach
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(14.dp).background(markColors(mark).first, CircleShape))
-            Text(stringResource(label), Modifier.padding(start = 6.dp), style = MaterialTheme.typography.bodySmall)
+            Box(Modifier.size(10.dp).background(markColors(mark).first, CircleShape))
+            Text(stringResource(label), Modifier.padding(start = 5.dp), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -233,14 +229,15 @@ private fun Legend() = FlowRow(
 @Composable
 private fun History(overview: CycleOverview, onPeriodClick: (PeriodRecord) -> Unit) =
     SectionCard(title = stringResource(R.string.history_title)) {
-        overview.periods.indices.reversed().forEach { index ->
+        var showAll by rememberSaveable { mutableStateOf(false) }
+        val indices = overview.periods.indices.reversed()
+        (if (showAll) indices else indices.take(RECENT_RECORDS)).forEach { index ->
             val period = overview.periods[index]
             val end = period.endDate
             val days = daysText(period.days(overview.today))
             val next = overview.periods.getOrNull(index + 1)
             val details = listOfNotNull(
                 if (end == null) stringResource(R.string.history_open_days, days) else days,
-                period.flow?.let { stringResource(it.label).lowercase(AppLocale) },
                 next?.let {
                     stringResource(R.string.history_cycle, daysText(daysBetween(period.startDate, it.startDate)))
                 },
@@ -249,6 +246,7 @@ private fun History(overview: CycleOverview, onPeriodClick: (PeriodRecord) -> Un
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .clip(MaterialTheme.shapes.small)
                     .clickable(role = Role.Button) { onPeriodClick(period) }
                     .padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -258,7 +256,7 @@ private fun History(overview: CycleOverview, onPeriodClick: (PeriodRecord) -> Un
                 Column(Modifier.weight(1f)) {
                     Text(
                         if (end == null) stringResource(R.string.history_open, period.startDate.long())
-                        else stringResource(R.string.date_range, period.startDate.short(), end.long()),
+                        else stringResource(R.string.date_range, period.startDate.short(), if (end.year == overview.today.year) end.short() else end.long()),
                     )
                     Text(
                         details,
@@ -268,6 +266,10 @@ private fun History(overview: CycleOverview, onPeriodClick: (PeriodRecord) -> Un
                 }
                 Icon(painterResource(R.drawable.ic_right), stringResource(R.string.action_edit))
             }
-            if (index > 0) HorizontalDivider()
+        }
+        if (indices.count() > RECENT_RECORDS) {
+            TextButton(onClick = { showAll = !showAll }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(if (showAll) R.string.history_less else R.string.history_all))
+            }
         }
     }

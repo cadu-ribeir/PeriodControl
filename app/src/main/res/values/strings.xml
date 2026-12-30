@@ -16,6 +16,7 @@
     </plurals>
     <string name="date_range">%1$s a %2$s</string>
     <string name="disclaimer">As datas são estimativas. Não use o app como método contraceptivo nem como substituto de avaliação médica.</string>
+    <string name="disclaimer_short">Datas estimadas. Não use como método contraceptivo.</string>
 
     <!-- Cadastro -->
     <string name="onboarding_title">Vamos nos conhecer</string>
@@ -45,29 +46,26 @@
     <string name="ring_today">Hoje</string>
     <string name="ring_today_label">é o dia previsto</string>
     <string name="ring_late_label">de atraso</string>
-    <string name="status_period_open">%1$s, sua menstruação está em andamento. Marque o fim quando acabar.</string>
-    <string name="status_period_closed">%1$s, sua menstruação terminou hoje.</string>
-    <string name="status_regular">Tudo em dia, %1$s.</string>
-    <string name="status_fertile">%1$s, você está no período fértil.</string>
-    <string name="status_ovulation">%1$s, hoje é o dia provável da ovulação.</string>
-    <string name="status_soon">Está chegando, %1$s. Que tal se preparar?</string>
-    <string name="status_due">%1$s, sua menstruação é esperada para hoje.</string>
-    <string name="status_late_ok">%1$s, atrasou um pouco. Pequenas variações são comuns.</string>
-    <string name="status_late">%1$s, sua menstruação está atrasada. Se houver chance de gravidez, considere fazer um teste.</string>
+    <string name="status_period_open">Marque o fim quando acabar.</string>
+    <string name="status_period_closed">Sua menstruação terminou hoje.</string>
+    <string name="status_regular">Tudo em dia.</string>
+    <string name="status_fertile">Você está no período fértil.</string>
+    <string name="status_ovulation">Hoje é o dia provável da ovulação.</string>
+    <string name="status_soon">Está chegando. Que tal se preparar?</string>
+    <string name="status_due">Sua menstruação é esperada para hoje.</string>
+    <string name="status_late_ok">Pequenas variações são comuns.</string>
+    <string name="status_late">Se houver chance de gravidez, considere fazer um teste.</string>
     <string name="cycle_day">Dia %1$d do ciclo</string>
     <string name="button_started">Desceu</string>
     <string name="button_mark_end">Marcar o fim</string>
-    <string name="button_symptoms">Sintomas de hoje</string>
-    <string name="card_next_period">Próxima menstruação</string>
-    <string name="card_next_period_late">Era esperada em %1$s</string>
-    <string name="card_next_period_detail">Deve durar cerca de %1$s</string>
+    <string name="button_symptoms">Sintomas</string>
+    <string name="card_next_period">Menstruação</string>
+    <string name="card_next_period_late">Esperada em %1$s</string>
     <string name="card_fertile">Período fértil</string>
-    <string name="card_fertile_detail">Ovulação provável em %1$s</string>
-    <string name="card_fertile_late">Sem previsão durante o atraso</string>
-    <string name="card_fertile_late_detail">Volta assim que você registrar a menstruação</string>
-    <string name="card_average">Seu ritmo</string>
-    <string name="card_average_value">Ciclo de %1$s</string>
-    <string name="card_average_detail">Menstruação de cerca de %1$s</string>
+    <string name="card_cycle">Duração do ciclo</string>
+    <string name="card_duration">Duração da menstruação</string>
+    <string name="details_show">Ver detalhes</string>
+    <string name="details_hide">Ocultar detalhes</string>
 
     <!-- Análise por idade -->
     <string name="insight_title_ok">Dentro do esperado para %1$d anos</string>
@@ -88,7 +86,6 @@
     <!-- Calendário -->
     <string name="previous_month">Mês anterior</string>
     <string name="next_month">Próximo mês</string>
-    <string name="calendar_hint">Toque em um dia para registrar ou ver detalhes.</string>
     <string name="mark_period">Menstruação</string>
     <string name="mark_predicted">Prevista</string>
     <string name="mark_fertile">Fértil</string>
@@ -99,6 +96,8 @@
     <string name="history_open">Desde %1$s</string>
     <string name="history_open_days">em aberto, %1$s</string>
     <string name="history_cycle">ciclo de %1$s</string>
+    <string name="history_all">Ver todos</string>
+    <string name="history_less">Ver menos</string>
 
     <!-- Dia -->
     <string name="day_period">%1$dº dia da menstruação</string>
@@ -147,9 +146,10 @@
 
     <!-- Ajustes -->
     <string name="settings_profile">Seus dados</string>
+    <string name="settings_profile_summary">%1$s, %2$d anos</string>
+    <string name="settings_profile_edit">Editar</string>
     <string name="settings_notifications">Lembretes</string>
     <string name="settings_notifications_on">Receber lembretes</string>
-    <string name="settings_notifications_detail">Menstruação chegando, período fértil, atraso e fim em aberto</string>
     <string name="settings_discreet">Texto discreto</string>
     <string name="settings_discreet_detail">A notificação não menciona o ciclo</string>
     <string name="settings_theme">Aparência</string>
@@ -157,7 +157,7 @@
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
     <string name="settings_backup">Backup</string>
-    <string name="settings_backup_detail">Seus dados não vão para a nuvem. Para não perder o histórico ao trocar de aparelho, faça um backup protegido por senha e guarde onde preferir.</string>
+    <string name="settings_backup_detail">Seus dados ficam só neste aparelho. Faça um backup com senha para não perder o histórico.</string>
     <string name="backup_export">Fazer backup</string>
     <string name="backup_share">Enviar para…</string>
     <string name="backup_share_detail">WhatsApp, Drive, e-mail ou outro app</string>

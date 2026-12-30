@@ -1,6 +1,7 @@
 package com.periodcontrol.app.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,14 +11,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -50,6 +57,7 @@ fun HomeScreen(
     onSymptoms: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var showDetails by rememberSaveable { mutableStateOf(false) }
     Column(
         modifier
             .fillMaxSize()
@@ -66,8 +74,9 @@ fun HomeScreen(
         )
         CycleRing(overview)
         Text(
-            statusText(name, overview),
-            style = MaterialTheme.typography.titleMedium,
+            statusText(overview),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
 
@@ -81,46 +90,55 @@ fun HomeScreen(
                     Text(stringResource(R.string.button_started))
                 }
             }
-            OutlinedButton(onClick = onSymptoms, modifier = Modifier.weight(1f)) {
+            FilledTonalButton(onClick = onSymptoms, modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.button_symptoms))
             }
         }
 
-        InsightCard(overview.insight)
+        if (overview.insight.type.needsAttention) InsightCard(overview.insight)
 
-        val late = overview.daysLate > 0
-        InfoCard(
-            title = stringResource(R.string.card_next_period),
-            value = if (late) stringResource(R.string.card_next_period_late, overview.expectedStart.short())
-            else stringResource(R.string.date_range, overview.expectedStart.short(), overview.expectedEnd.short()),
-            detail = stringResource(R.string.card_next_period_detail, daysText(overview.periodLength)),
-            color = MaterialTheme.colorScheme.primary,
-        )
         val window = overview.upcomingWindow
-        InfoCard(
-            title = stringResource(R.string.card_fertile),
-            value = window?.let { stringResource(R.string.date_range, it.start.short(), it.end.short()) }
-                ?: stringResource(R.string.card_fertile_late),
-            detail = window?.let { stringResource(R.string.card_fertile_detail, it.ovulation.short()) }
-                ?: stringResource(R.string.card_fertile_late_detail),
-            color = MaterialTheme.colorScheme.secondary,
-        )
-        InfoCard(
-            title = stringResource(R.string.card_average),
-            value = stringResource(R.string.card_average_value, daysText(overview.cycleLength)),
-            detail = stringResource(R.string.card_average_detail, daysText(overview.periodLength)),
-            color = MaterialTheme.colorScheme.onSurface,
-        )
+        SectionCard {
+            InfoRow(
+                label = stringResource(R.string.card_next_period),
+                value = if (overview.daysLate > 0) {
+                    stringResource(R.string.card_next_period_late, overview.expectedStart.short())
+                } else {
+                    stringResource(R.string.date_range, overview.expectedStart.short(), overview.expectedEnd.short())
+                },
+                dot = MaterialTheme.colorScheme.primary,
+            )
+            // Durante o atraso não há janela fértil prevista.
+            if (window != null) {
+                InfoRow(
+                    label = stringResource(R.string.card_fertile),
+                    value = stringResource(R.string.date_range, window.start.short(), window.end.short()),
+                    dot = MaterialTheme.colorScheme.tertiary,
+                )
+            }
+            if (showDetails) {
+                if (window != null) {
+                    InfoRow(stringResource(R.string.mark_ovulation), window.ovulation.short())
+                }
+                InfoRow(stringResource(R.string.card_cycle), daysText(overview.cycleLength))
+                InfoRow(stringResource(R.string.card_duration), daysText(overview.periodLength))
+            }
+        }
+        if (showDetails && !overview.insight.type.needsAttention) InsightCard(overview.insight)
+        TextButton(onClick = { showDetails = !showDetails }) {
+            Text(stringResource(if (showDetails) R.string.details_hide else R.string.details_show))
+        }
         Text(
-            stringResource(R.string.disclaimer),
+            stringResource(R.string.disclaimer_short),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
     }
 }
 
 @Composable
-private fun statusText(name: String, overview: CycleOverview): String = stringResource(
+private fun statusText(overview: CycleOverview): String = stringResource(
     when (overview.phase) {
         CyclePhase.PERIOD ->
             if (overview.openPeriod != null) R.string.status_period_open else R.string.status_period_closed
@@ -132,7 +150,6 @@ private fun statusText(name: String, overview: CycleOverview): String = stringRe
         CyclePhase.LATE ->
             if (overview.daysLate <= COMMON_DELAY_DAYS) R.string.status_late_ok else R.string.status_late
     },
-    name,
 )
 
 /** O ciclo como um anel: rosa na menstruação, azul no período fértil e um marcador em hoje. */
@@ -159,25 +176,32 @@ private fun CycleRing(overview: CycleOverview) {
             val arcSize = Size(size.width - width, size.height - width)
             val topLeft = Offset(width / 2, width / 2)
 
-            fun arc(color: Color, firstDay: Int, days: Int) = drawArc(
-                color = color,
-                startAngle = -90f + firstDay * degreesPerDay,
-                sweepAngle = days * degreesPerDay,
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width, cap = StrokeCap.Butt),
-            )
-            arc(colors.surfaceVariant, 0, overview.cycleLength)
-            arc(colors.secondary, fertileOffset, fertileDays)
+            // As pontas redondas avançam além do traço; o recuo mantém cada faixa nos seus dias.
+            val capDegrees = Math.toDegrees((width / arcSize.width).toDouble()).toFloat()
+
+            fun arc(color: Color, firstDay: Int, days: Int) {
+                val sweep = days * degreesPerDay
+                val inset = minOf(capDegrees, sweep / 2 - 0.05f)
+                drawArc(
+                    color = color,
+                    startAngle = -90f + firstDay * degreesPerDay + inset,
+                    sweepAngle = sweep - 2 * inset,
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = arcSize,
+                    style = Stroke(width, cap = StrokeCap.Round),
+                )
+            }
+            drawCircle(colors.surfaceVariant, arcSize.width / 2, style = Stroke(width))
+            arc(colors.tertiary, fertileOffset, fertileDays)
             arc(colors.primary, 0, periodDays.coerceAtMost(overview.cycleLength))
 
             val day = overview.cycleDay.coerceAtMost(overview.cycleLength) - 0.5f
             val angle = Math.toRadians(-90.0 + day * degreesPerDay)
             val radius = arcSize.width / 2
             val marker = center + Offset((radius * cos(angle)).toFloat(), (radius * sin(angle)).toFloat())
-            drawCircle(colors.onSurface, 14.dp.toPx(), marker)
-            drawCircle(colors.surface, 10.dp.toPx(), marker)
+            drawCircle(colors.surface, 15.dp.toPx(), marker)
+            drawCircle(colors.onSurface, 9.dp.toPx(), marker)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
@@ -199,12 +223,14 @@ private fun CycleRing(overview: CycleOverview) {
 }
 
 @Composable
-private fun InfoCard(title: String, value: String, detail: String, color: Color) = SectionCard {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = MaterialTheme.typography.titleLarge, color = color)
-        Text(detail, style = MaterialTheme.typography.bodyMedium)
-    }
+private fun InfoRow(label: String, value: String, dot: Color = Color.Transparent) = Row(
+    Modifier.fillMaxWidth(),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+) {
+    Box(Modifier.size(10.dp).background(dot, CircleShape))
+    Text(label, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(value, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)
 }
 
 @Composable
@@ -240,11 +266,11 @@ private fun InsightCard(insight: AgeInsight) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = if (attention) colors.primaryContainer else colors.secondaryContainer,
-            contentColor = if (attention) colors.onPrimaryContainer else colors.onSecondaryContainer,
+            containerColor = if (attention) colors.primaryContainer else colors.surfaceContainer,
+            contentColor = if (attention) colors.onPrimaryContainer else colors.onSurface,
         ),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(text, style = MaterialTheme.typography.bodyMedium)
             if (ageNote != null) Text(stringResource(ageNote), style = MaterialTheme.typography.bodyMedium)

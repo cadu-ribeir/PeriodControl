@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -101,7 +102,7 @@ fun AppRoot(state: UiState, viewModel: MainViewModel) {
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             if (state is UiState.Ready && !creatingBackup && importFrom == null) {
-                NavigationBar {
+                NavigationBar(containerColor = MaterialTheme.colorScheme.background) {
                     Tab.entries.forEach {
                         NavigationBarItem(
                             selected = tab == it,
